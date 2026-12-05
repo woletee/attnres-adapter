@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 755" width="1190" height="755" role="img" aria-label="Hand-drawn Ergo-style framework diagram of AttnRes-Adapter v2 over frozen Qwen3-4B: 8 block-boundary cross-layer attention mixers (5.12 MB, 0 LoRA), real measured cross-layer attention heatmap, monotonic depth gate profile, KL-anchored on-policy training, and 4-suite zero-regression results.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;display=swap');
+  text { font-family: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive; fill: #1e293b; }
+  .r { filter: url(#ar-rough); }
+</style>
+<defs>
+  <filter id="ar-rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1190" height="755">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <marker id="ar-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1190" height="755" rx="14" fill="#fdfdfd" stroke="#e2e8f0" stroke-width="1.2"/>
+<g>
+<text x="30.0" y="38.0" text-anchor="start" style="font-size:22px;fill:#1e293b;font-weight:700;">AttnRes-Adapter: retroactive cross-layer attention</text>
+<text x="30.0" y="60.0" text-anchor="start" style="font-size:13px;fill:#e03131;">red = what's added (5.12 MB · 0 LoRA · 100% frozen Qwen3-4B)</text>
+<rect class="r" x="48.0" y="84.0" width="264.0" height="44.0" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text x="180.0" y="102.4" text-anchor="middle" style="font-size:14px;fill:#1e293b;font-weight:700;">Token Embedding  →  v₀</text>
+<text x="180.0" y="119.4" text-anchor="middle" style="font-size:11.5px;fill:#6c757d;">seeds depth state bank  V = [v₀]</text>
+<path class="r" d="M180.0,128.0 L180.0,150.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<rect class="r" x="26.0" y="152.0" width="308.0" height="468.0" rx="12" fill="none" stroke="#2f9e44" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="42.0" y="175.0" text-anchor="start" style="font-size:16px;fill:#2f9e44;font-weight:700;">Frozen Qwen3-4B</text>
+<text x="182.0" y="175.0" text-anchor="start" style="font-size:12px;fill:#6c757d;">(36 layers · 0% trained)</text>
+<rect class="r" x="62.0" y="200.0" width="258.0" height="396.0" rx="8" fill="none" stroke="#1e293b" stroke-width="1.0" stroke-dasharray="7 6"/>
+<rect class="r" x="56.0" y="194.0" width="258.0" height="396.0" rx="8" fill="none" stroke="#1e293b" stroke-width="1.0" stroke-dasharray="7 6"/>
+<rect class="r" x="50.0" y="188.0" width="258.0" height="396.0" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect class="r" x="76.0" y="200.0" width="214.0" height="32.0" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.35"/>
+<text x="183.0" y="220.5" text-anchor="middle" style="font-size:12.1px;fill:#1e293b;">Block k  (4 frozen layers)</text>
+<rect class="r" x="76.0" y="247.0" width="214.0" height="32.0" rx="6" fill="#fff5f5" stroke="#e03131" stroke-width="1.35"/>
+<text x="183.0" y="267.5" text-anchor="middle" style="font-size:12.1px;fill:#e03131;">Append h → depth bank V</text>
+<rect class="r" x="76.0" y="294.0" width="214.0" height="32.0" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.35"/>
+<text x="183.0" y="314.5" text-anchor="middle" style="font-size:12.1px;fill:#1e293b;">DepthRMSNorm(V), Norm(h)</text>
+<rect class="r" x="76.0" y="341.0" width="214.0" height="32.0" rx="6" fill="#fff5f5" stroke="#e03131" stroke-width="1.35"/>
+<text x="183.0" y="361.5" text-anchor="middle" style="font-size:12.1px;fill:#e03131;">Query q(h) = q₀ + W_q(h)</text>
+<rect class="r" x="76.0" y="388.0" width="214.0" height="32.0" rx="6" fill="#fff5f5" stroke="#e03131" stroke-width="1.35"/>
+<text x="183.0" y="408.5" text-anchor="middle" style="font-size:12.1px;fill:#e03131;">α = softmax(q·K / √d)</text>
+<rect class="r" x="76.0" y="435.0" width="214.0" height="32.0" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.35"/>
+<text x="183.0" y="455.5" text-anchor="middle" style="font-size:12.1px;fill:#1e293b;">Readout  Σ α_j · K_j</text>
+<rect class="r" x="76.0" y="482.0" width="214.0" height="32.0" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.35"/>
+<text x="183.0" y="502.5" text-anchor="middle" style="font-size:12.1px;fill:#1e293b;">Proj  W_up(SiLU(W_down))</text>
+<rect class="r" x="76.0" y="529.0" width="214.0" height="32.0" rx="6" fill="#fff5f5" stroke="#e03131" stroke-width="1.35"/>
+<text x="183.0" y="549.5" text-anchor="middle" style="font-size:12.1px;fill:#e03131;">h ← h + tanh(γ) ⊙ Δ  (γ=0)</text>
+<path class="r" d="M183.0,232.0 L183.0,245.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,279.0 L183.0,292.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,326.0 L183.0,339.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,373.0 L183.0,386.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,420.0 L183.0,433.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,467.0 L183.0,480.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M183.0,514.0 L183.0,527.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<path class="r" d="M76,216 L61,216 L61,545 L74,545" fill="none" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#ar-ah)"/>
+<text x="318.0" y="611.0" text-anchor="end" style="font-size:14.5px;fill:#1e293b;font-weight:700;">× 8 blocks</text>
+<path class="r" d="M180.0,620.0 L180.0,642.0" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<rect class="r" x="48.0" y="644.0" width="264.0" height="44.0" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text x="180.0" y="662.4" text-anchor="middle" style="font-size:13.5px;fill:#1e293b;font-weight:700;">Final Layers L32..35 → LM Head</text>
+<text x="180.0" y="679.4" text-anchor="middle" style="font-size:11.8px;fill:#e03131;">step-0 max |Δlogits| = 0.00e+00</text>
+<path class="r" d="M180,688 L180,722 L12,722 L12,106 L46,106" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-ah)"/>
+<text x="20.0" y="742.0" text-anchor="start" style="font-size:12.3px;fill:#1e293b;">KV-cache compatible: depth-only ops → 0 extra KV memory</text>
+<rect class="r" x="368.0" y="84.0" width="434.0" height="272.0" rx="12" fill="none" stroke="#1971c2" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="384.0" y="108.0" text-anchor="start" style="font-size:16px;fill:#1971c2;font-weight:700;">8 Block-Boundary Mixers (vs 32 in v1)</text>
+<text x="384.0" y="127.0" text-anchor="start" style="font-size:11.8px;fill:#6c757d;">Only L4, L8, L12, L16, L20, L24, L28, L32 run hooks (4× less overhead)</text>
+<rect class="r" x="386.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#1971c2" fill-opacity="0.12" stroke="#1971c2" stroke-width="1.4"/>
+<text x="405.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#1971c2;font-weight:700;">v₀</text>
+<rect class="r" x="430.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="449.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L4</text>
+<rect class="r" x="474.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="493.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L8</text>
+<rect class="r" x="518.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="537.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L12</text>
+<rect class="r" x="562.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="581.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L16</text>
+<rect class="r" x="606.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="625.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L20</text>
+<rect class="r" x="650.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="669.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L24</text>
+<rect class="r" x="694.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="713.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L28</text>
+<rect class="r" x="738.0" y="140.0" width="38.0" height="30.0" rx="5" fill="#e03131" fill-opacity="0.16" stroke="#e03131" stroke-width="1.4"/>
+<text x="757.0" y="160.0" text-anchor="middle" style="font-size:12.5px;fill:#e03131;font-weight:700;">L32</text>
+<rect class="r" x="386.0" y="186.0" width="192.0" height="128.0" rx="8" fill="#ffffff" stroke="#6c757d" stroke-width="1.35"/>
+<text x="482.0" y="206.0" text-anchor="middle" style="font-size:13px;fill:#1e293b;font-weight:700;">Fixed Looping (T=3)</text>
+<text x="482.0" y="228.0" text-anchor="middle" style="font-size:11.5px;fill:#6c757d;">re-runs middle layers 3×</text>
+<text x="482.0" y="248.0" text-anchor="middle" style="font-size:11.5px;fill:#6c757d;">~2× decode compute cost</text>
+<text x="482.0" y="268.0" text-anchor="middle" style="font-size:11.5px;fill:#6c757d;">needs custom loop engine</text>
+<text x="482.0" y="292.0" text-anchor="middle" style="font-size:11.5px;fill:#6c757d;">22.8 MB adapter</text>
+<rect class="r" x="592.0" y="186.0" width="192.0" height="128.0" rx="8" fill="#f0f7ff" stroke="#1971c2" stroke-width="1.5"/>
+<text x="688.0" y="206.0" text-anchor="middle" style="font-size:13px;fill:#1971c2;font-weight:700;">AttnRes-Adapter v2</text>
+<text x="688.0" y="228.0" text-anchor="middle" style="font-size:11.5px;fill:#1971c2;font-weight:700;">single forward pass (T=1)</text>
+<text x="688.0" y="248.0" text-anchor="middle" style="font-size:11.5px;fill:#e03131;font-weight:700;">24.25 vs 22.91 tok/s (~0%)</text>
+<text x="688.0" y="268.0" text-anchor="middle" style="font-size:11.5px;fill:#1e293b;">pure PyTorch pre-hooks</text>
+<text x="688.0" y="292.0" text-anchor="middle" style="font-size:11.5px;fill:#e03131;font-weight:700;">5.12 MB (0.067% of 4B)</text>
+<text x="384.0" y="336.0" text-anchor="start" style="font-size:12.2px;fill:#e03131;">r_q = 16, r_v = 48 · 2.68M params · zero LoRA weights</text>
+<rect class="r" x="368.0" y="378.0" width="434.0" height="334.0" rx="12" fill="none" stroke="#e8590c" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="384.0" y="402.0" text-anchor="start" style="font-size:16px;fill:#e8590c;font-weight:700;">Measured Cross-Layer Attention α (real weights)</text>
+<text x="384.0" y="421.0" text-anchor="start" style="font-size:11.8px;fill:#6c757d;">Row = adapted layer · Col = earlier block state attended to</text>
+<text x="433.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">v₀</text>
+<text x="459.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L4</text>
+<text x="485.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L8</text>
+<text x="511.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L12</text>
+<text x="537.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L16</text>
+<text x="563.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L20</text>
+<text x="589.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L24</text>
+<text x="615.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L28</text>
+<text x="641.0" y="444.0" text-anchor="middle" style="font-size:11px;fill:#6c757d;font-weight:700;">L32</text>
+<text x="412.0" y="468.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L4</text>
+<rect class="r" x="421.5" y="453.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.94" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="433.0" y="467.5" text-anchor="middle" style="font-size:9.5px;fill:#ffffff;font-weight:700;">57</text>
+<rect class="r" x="447.5" y="453.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.71" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="459.0" y="467.5" text-anchor="middle" style="font-size:9.5px;fill:#ffffff;font-weight:700;">43</text>
+<text x="412.0" y="492.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L8</text>
+<rect class="r" x="421.5" y="477.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.51" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="433.0" y="491.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">31</text>
+<rect class="r" x="447.5" y="477.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.53" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="459.0" y="491.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">32</text>
+<rect class="r" x="473.5" y="477.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.61" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="485.0" y="491.5" text-anchor="middle" style="font-size:9.5px;fill:#ffffff;font-weight:700;">37</text>
+<text x="412.0" y="516.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L12</text>
+<rect class="r" x="421.5" y="501.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.70" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="433.0" y="515.5" text-anchor="middle" style="font-size:9.5px;fill:#ffffff;font-weight:700;">43</text>
+<rect class="r" x="447.5" y="501.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.31" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="501.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.31" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="501.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.32" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="412.0" y="540.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L16</text>
+<rect class="r" x="421.5" y="525.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="447.5" y="525.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="525.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.30" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="525.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.38" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="525.5" y="525.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.46" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="537.0" y="539.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">28</text>
+<text x="412.0" y="564.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L20</text>
+<rect class="r" x="421.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.09" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="447.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.18" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.22" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.29" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="525.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.35" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="551.5" y="549.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.52" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="563.0" y="563.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">31</text>
+<text x="412.0" y="588.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L24</text>
+<rect class="r" x="421.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="447.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.12" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.19" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.25" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="525.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.36" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="551.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.43" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="563.0" y="587.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">26</text>
+<rect class="r" x="577.5" y="573.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.26" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="412.0" y="612.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L28</text>
+<rect class="r" x="421.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="447.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.09" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="525.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.24" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="551.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.52" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="563.0" y="611.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">31</text>
+<rect class="r" x="577.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.43" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="589.0" y="611.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">26</text>
+<rect class="r" x="603.5" y="597.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.28" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="412.0" y="636.0" text-anchor="end" style="font-size:11.2px;fill:#1e293b;font-weight:700;">L32</text>
+<rect class="r" x="421.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="447.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="473.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.06" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="499.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.09" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="525.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.18" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="551.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.33" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="577.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.44" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<text x="589.0" y="635.5" text-anchor="middle" style="font-size:9.5px;fill:#1e293b;font-weight:700;">27</text>
+<rect class="r" x="603.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.31" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="629.5" y="621.5" width="23.0" height="21.0" rx="3" fill="#e8590c" fill-opacity="0.18" stroke="#e8590c" stroke-width="0.6" stroke-opacity="0.45"/>
+<rect class="r" x="666.0" y="448.0" width="122.0" height="196.0" rx="8" fill="#fffaf5" stroke="#e8590c" stroke-width="1.35"/>
+<text x="727.0" y="468.0" text-anchor="middle" style="font-size:12.2px;fill:#e8590c;font-weight:700;">What it learned:</text>
+<text x="727.0" y="492.0" text-anchor="middle" style="font-size:11.5px;fill:#e03131;font-weight:700;">L12 pulls 43%</text>
+<text x="727.0" y="508.0" text-anchor="middle" style="font-size:11.2px;fill:#1e293b;">straight from v₀!</text>
+<path class="r" d="M680.0,520.0 L774.0,520.0" fill="none" stroke="#e8590c" stroke-width="1.0" stroke-dasharray="5 5"/>
+<text x="727.0" y="540.0" text-anchor="middle" style="font-size:11.5px;fill:#e03131;font-weight:700;">L28 &amp; L32 pull</text>
+<text x="727.0" y="556.0" text-anchor="middle" style="font-size:11.5px;fill:#e03131;font-weight:700;">46–57% from</text>
+<text x="727.0" y="572.0" text-anchor="middle" style="font-size:11.2px;fill:#1e293b;">mid blocks L20–24</text>
+<path class="r" d="M680.0,584.0 L774.0,584.0" fill="none" stroke="#e8590c" stroke-width="1.0" stroke-dasharray="5 5"/>
+<text x="727.0" y="604.0" text-anchor="middle" style="font-size:11.2px;fill:#6c757d;">non-local skip</text>
+<text x="727.0" y="620.0" text-anchor="middle" style="font-size:11.2px;fill:#6c757d;">routing emerges</text>
+<text x="727.0" y="636.0" text-anchor="middle" style="font-size:11.2px;fill:#6c757d;">automatically</text>
+<text x="384.0" y="692.0" text-anchor="start" style="font-size:12px;fill:#e03131;">deep layers retrieve earlier representations instead of fading out</text>
+<rect class="r" x="832.0" y="84.0" width="332.0" height="342.0" rx="12" fill="none" stroke="#7048e8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="848.0" y="108.0" text-anchor="start" style="font-size:16px;fill:#7048e8;font-weight:700;">Depth Gate |tanh(γ)| &amp; KL Training</text>
+<text x="848.0" y="132.0" text-anchor="start" style="font-size:12.2px;fill:#1e293b;">L = L_CE(on-policy) + 0.3 · KL(p_stock ‖ p_ad)</text>
+<text x="848.0" y="152.0" text-anchor="start" style="font-size:11.8px;fill:#e03131;">1,152 Qwen3-4B verified traces · zero extra VRAM</text>
+<path class="r" d="M876.0,296.0 L1136.0,296.0" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<path class="r" d="M876.0,188.0 L876.0,296.0" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<polyline class="r" points="882.0,257.7 917.4,258.6 952.9,255.2 988.3,246.9 1023.7,237.0 1059.1,228.6 1094.6,216.3 1130.0,199.9" fill="none" stroke="#7048e8" stroke-width="2.4"/>
+<circle cx="882.0" cy="257.7" r="4" fill="#7048e8"/>
+<circle cx="917.4" cy="258.6" r="4" fill="#7048e8"/>
+<circle cx="952.9" cy="255.2" r="4" fill="#7048e8"/>
+<circle cx="988.3" cy="246.9" r="4" fill="#7048e8"/>
+<circle cx="1023.7" cy="237.0" r="4" fill="#7048e8"/>
+<circle cx="1059.1" cy="228.6" r="4" fill="#7048e8"/>
+<circle cx="1094.6" cy="216.3" r="4" fill="#7048e8"/>
+<circle cx="1130.0" cy="199.9" r="4" fill="#7048e8"/>
+<text x="871.0" y="193.0" text-anchor="end" style="font-size:10.5px;fill:#6c757d;">.009</text>
+<text x="871.0" y="300.0" text-anchor="end" style="font-size:10.5px;fill:#6c757d;">0</text>
+<text x="880.0" y="312.0" text-anchor="start" style="font-size:10.5px;fill:#1e293b;">L4 (.0032)</text>
+<text x="1136.0" y="312.0" text-anchor="end" style="font-size:10.5px;fill:#7048e8;font-weight:700;">L32 (.0080)</text>
+<text x="1006.0" y="180.0" text-anchor="middle" style="font-size:11.2px;fill:#7048e8;font-weight:700;">trained mean |tanh(γ)| — 2.5× larger in deep layers</text>
+<rect class="r" x="850.0" y="326.0" width="296.0" height="66.0" rx="8" fill="#faf8ff" stroke="#7048e8" stroke-width="1.35"/>
+<text x="862.0" y="347.0" text-anchor="start" style="font-size:11.6px;fill:#6c757d;font-weight:700;">v1 off-policy SFT (20.5 MB):</text>
+<text x="1038.0" y="347.0" text-anchor="start" style="font-size:11.6px;fill:#e03131;">-7.62 pp (style drift)</text>
+<text x="862.0" y="373.0" text-anchor="start" style="font-size:11.6px;fill:#7048e8;font-weight:700;">v2 on-policy + KL (5.12 MB):</text>
+<text x="1038.0" y="373.0" text-anchor="start" style="font-size:11.6px;fill:#2f9e44;font-weight:700;">+1.15 pp (0 regress.)</text>
+<text x="848.0" y="412.0" text-anchor="start" style="font-size:11.8px;fill:#e03131;">on-policy + KL flipped every suite (+8.8 pp swing)</text>
+<rect class="r" x="832.0" y="450.0" width="332.0" height="262.0" rx="12" fill="none" stroke="#6c757d" stroke-width="1.6" stroke-dasharray="7 6"/>
+<text x="848.0" y="474.0" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:700;">4-Suite Results (714 problems)</text>
+<text x="848.0" y="494.0" text-anchor="start" style="font-size:12px;fill:#2f9e44;font-weight:700;">3 Wins · 1 Tie · 0 Regressions · A100-80GB</text>
+<text x="848.0" y="524.0" text-anchor="start" style="font-size:11.5px;fill:#1e293b;">GSM8K (200)</text>
+<rect x="958.0" y="512.0" width="96.8" height="7" rx="2" fill="#cbd5e1"/>
+<rect class="r" x="958.0" y="520.0" width="100.7" height="8" rx="2" fill="#2f9e44" fill-opacity="0.85"/>
+<text x="1076.0" y="524.0" text-anchor="start" style="font-size:11.2px;fill:#1e293b;">91.5%</text>
+<text x="1150.0" y="524.0" text-anchor="end" style="font-size:11.2px;fill:#2f9e44;font-weight:700;">+3.50</text>
+<text x="848.0" y="556.0" text-anchor="start" style="font-size:11.5px;fill:#1e293b;">HumanEval (164)</text>
+<rect x="958.0" y="544.0" width="87.2" height="7" rx="2" fill="#cbd5e1"/>
+<rect class="r" x="958.0" y="552.0" width="87.9" height="8" rx="2" fill="#2f9e44" fill-opacity="0.85"/>
+<text x="1076.0" y="556.0" text-anchor="start" style="font-size:11.2px;fill:#1e293b;">79.9%</text>
+<text x="1150.0" y="556.0" text-anchor="end" style="font-size:11.2px;fill:#2f9e44;font-weight:700;">+0.61</text>
+<text x="848.0" y="588.0" text-anchor="start" style="font-size:11.5px;fill:#1e293b;">ARC-Chall. (200)</text>
+<rect x="958.0" y="576.0" width="92.4" height="7" rx="2" fill="#cbd5e1"/>
+<rect class="r" x="958.0" y="584.0" width="93.0" height="8" rx="2" fill="#2f9e44" fill-opacity="0.85"/>
+<text x="1076.0" y="588.0" text-anchor="start" style="font-size:11.2px;fill:#1e293b;">84.5%</text>
+<text x="1150.0" y="588.0" text-anchor="end" style="font-size:11.2px;fill:#2f9e44;font-weight:700;">+0.50</text>
+<text x="848.0" y="620.0" text-anchor="start" style="font-size:11.5px;fill:#1e293b;">MATH-500 (150)</text>
+<rect x="958.0" y="608.0" width="65.3" height="7" rx="2" fill="#cbd5e1"/>
+<rect class="r" x="958.0" y="616.0" width="65.3" height="8" rx="2" fill="#1971c2" fill-opacity="0.85"/>
+<text x="1076.0" y="620.0" text-anchor="start" style="font-size:11.2px;fill:#1e293b;">59.3%</text>
+<text x="1150.0" y="620.0" text-anchor="end" style="font-size:11.2px;fill:#1971c2;font-weight:700;">0.00</text>
+<text x="848.0" y="652.0" text-anchor="start" style="font-size:11.5px;fill:#1e293b;font-weight:700;">Macro Avg</text>
+<rect x="958.0" y="640.0" width="85.4" height="7" rx="2" fill="#cbd5e1"/>
+<rect class="r" x="958.0" y="648.0" width="86.7" height="8" rx="2" fill="#7048e8" fill-opacity="0.85"/>
+<text x="1076.0" y="652.0" text-anchor="start" style="font-size:11.2px;fill:#1e293b;font-weight:700;">78.8%</text>
+<text x="1150.0" y="652.0" text-anchor="end" style="font-size:11.2px;fill:#7048e8;font-weight:700;">+1.15</text>
+<text x="848.0" y="692.0" text-anchor="start" style="font-size:11.4px;fill:#6c757d;">gray = Stock Qwen3-4B · color = AttnRes v2 (5.12 MB)</text>
+</g>
+</svg>

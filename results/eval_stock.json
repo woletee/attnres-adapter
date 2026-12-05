@@ -1,0 +1,30 @@
+{
+  "mode": "stock",
+  "model_id": "Qwen/Qwen3-4B",
+  "decode_tok_per_sec": 22.91,
+  "adapter_stats": {},
+  "suites": {
+    "gsm8k_200": {
+      "n": 200,
+      "correct": 176,
+      "accuracy": 88.0
+    },
+    "math500_150": {
+      "n": 150,
+      "correct": 89,
+      "accuracy": 59.33
+    },
+    "humaneval_164": {
+      "n": 164,
+      "correct": 130,
+      "accuracy": 79.27
+    },
+    "arc_challenge_200": {
+      "n": 200,
+      "correct": 168,
+      "accuracy": 84.0
+    }
+  },
+  "macro_avg": 77.65,
+  "elapsed_sec": 857.4
+}

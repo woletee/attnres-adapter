@@ -1,0 +1,78 @@
+{
+  "version": "v2_onpolicy_kl_8block",
+  "model_id": "Qwen/Qwen3-4B",
+  "adapter_path": "/vol/checkpoints/attnres_qwen3_4b_v2.pt",
+  "adapted_layers": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "trainable_params": 2682880,
+  "size_mb_bf16": 5.12,
+  "step0_identity_max_diff": 0.0,
+  "num_examples": 1152,
+  "total_opt_steps": 144,
+  "kl_beta": 0.3,
+  "elapsed_sec": 1882.6,
+  "loss_history": [
+    {
+      "step": 1,
+      "ce": 0.0781,
+      "kl": 0.0,
+      "mean_abs_gate": 5e-05
+    },
+    {
+      "step": 20,
+      "ce": 0.0558,
+      "kl": 0.0006,
+      "mean_abs_gate": 0.00231
+    },
+    {
+      "step": 40,
+      "ce": 0.0643,
+      "kl": 0.0028,
+      "mean_abs_gate": 0.0037
+    },
+    {
+      "step": 60,
+      "ce": 0.0703,
+      "kl": 0.0041,
+      "mean_abs_gate": 0.00431
+    },
+    {
+      "step": 80,
+      "ce": 0.0466,
+      "kl": 0.0038,
+      "mean_abs_gate": 0.00462
+    },
+    {
+      "step": 100,
+      "ce": 0.0375,
+      "kl": 0.0037,
+      "mean_abs_gate": 0.00478
+    },
+    {
+      "step": 120,
+      "ce": 0.0519,
+      "kl": 0.0038,
+      "mean_abs_gate": 0.00481
+    },
+    {
+      "step": 140,
+      "ce": 0.035,
+      "kl": 0.0036,
+      "mean_abs_gate": 0.00487
+    },
+    {
+      "step": 144,
+      "ce": 0.0649,
+      "kl": 0.0058,
+      "mean_abs_gate": 0.00487
+    }
+  ]
+}
