@@ -1,6 +1,6 @@
 # AttnRes-Adapter
 
-**Retroactive Cross-Layer Attention Residuals over a 100%-Frozen Transformer (5.12 MB · 0 LoRA · 0 Regressions · ~0% Decode Slowdown).**
+**Retroactive Cross-Layer Attention Residuals over a Frozen Transformer **
 
 - **Interactive Visual Post:** [huggingface.co/spaces/Liyew/attnres-adapter](https://huggingface.co/spaces/Liyew/attnres-adapter)
 - **Trained Adapter Weights (5.12 MB):** [huggingface.co/Liyew/AttnRes-Qwen3-4B](https://huggingface.co/Liyew/AttnRes-Qwen3-4B)
