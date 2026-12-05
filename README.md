@@ -18,6 +18,8 @@
 
 ## Results (`Qwen/Qwen3-4B` · 714 Problems · Greedy `enable_thinking=False` · A100-80GB)
 
+![AttnRes-Adapter v2 Benchmark Results](assets/attnres-results-chart.png)
+
 | Benchmark | Stock `Qwen3-4B` | `AttnRes v1` *(20.5 MB, off-policy SFT)* | **`AttnRes v2`** *(5.12 MB, on-policy + KL)* | **v2 vs. Stock** |
 | :--- | :---: | :---: | :---: | :---: |
 | **GSM8K (n=200)** | `88.00%` (176/200) | `79.00%` | **`91.50%` (183/200)** | **`+3.50 pp`** |

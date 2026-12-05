@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Grouped bar chart comparing AttnRes-Adapter v2 (5.12 MB) against Stock Qwen3-4B across GSM8K, HumanEval, ARC-Challenge, MATH-500, and 4-Suite Macro Avg.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');
+  text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+</style>
+<rect x="0" y="0" width="1100" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="550.0" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">AttnRes-Adapter v2 over Frozen Qwen3-4B · +3.50 pp GSM8K · Zero Regressions</text>
+<text x="550.0" y="58" text-anchor="middle" font-size="12.5" fill="#64748b">AttnRes-Qwen3-4B v2 (5.12 MB, 8 Block Boundaries) vs Stock Qwen3-4B · 714 Problems · 3 Wins, 1 Tie, 0 Regressions</text>
+<rect x="305" y="73" width="20" height="9" rx="2" fill="#94a3b8"/>
+<text x="332" y="82" font-size="12" fill="#475569">Stock Qwen3-4B (Baseline)</text>
+<rect x="520" y="73" width="20" height="9" rx="2" fill="#1d56d8"/>
+<text x="547" y="82" font-size="12" font-weight="600" fill="#0f172a">AttnRes-Adapter v2 (5.12 MB · 0 LoRA · ~0% Overhead)</text>
+<line x1="225.0" y1="104" x2="225.0" y2="482" stroke="#e2e8f0" stroke-width="1" />
+<text x="225.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">0</text>
+<line x1="369.0" y1="104" x2="369.0" y2="482" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="369.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">20</text>
+<line x1="513.0" y1="104" x2="513.0" y2="482" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="513.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">40</text>
+<line x1="657.0" y1="104" x2="657.0" y2="482" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="657.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">60</text>
+<line x1="801.0" y1="104" x2="801.0" y2="482" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="801.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">80</text>
+<line x1="945.0" y1="104" x2="945.0" y2="482" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="945.0" y="500" text-anchor="middle" font-size="11.5" fill="#64748b">100</text>
+<line x1="225" y1="482" x2="985" y2="482" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="585.0" y="520" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Pass@1 / Exact-Match Accuracy (%)</text>
+<text x="211" y="137" text-anchor="end" font-size="13.5" font-weight="600" fill="#1e293b">GSM8K</text>
+<text x="211" y="154" text-anchor="end" font-size="11.5" fill="#64748b">(n=200, greedy)</text>
+<rect x="225" y="121" width="658.8" height="22" rx="3" fill="#1d56d8"/>
+<text x="891.8" y="136.5" font-size="13" font-weight="700" fill="#0f172a">91.50%</text>
+<rect x="951.8" y="123" width="68" height="18" rx="4" fill="#dcfce7"/>
+<text x="985.8" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+3.50 pp</text>
+<rect x="225" y="146" width="633.6" height="20" rx="3" fill="#94a3b8"/>
+<text x="866.6" y="160.5" font-size="12" fill="#64748b">88.00%</text>
+<text x="211" y="209" text-anchor="end" font-size="13.5" font-weight="600" fill="#1e293b">HumanEval</text>
+<text x="211" y="226" text-anchor="end" font-size="11.5" fill="#64748b">(n=164, unit-tested)</text>
+<rect x="225" y="193" width="575.1" height="22" rx="3" fill="#1d56d8"/>
+<text x="808.1" y="208.5" font-size="13" font-weight="700" fill="#0f172a">79.88%</text>
+<rect x="868.1" y="195" width="68" height="18" rx="4" fill="#dcfce7"/>
+<text x="902.1" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+0.61 pp</text>
+<rect x="225" y="218" width="570.7" height="20" rx="3" fill="#94a3b8"/>
+<text x="803.7" y="232.5" font-size="12" fill="#64748b">79.27%</text>
+<text x="211" y="281" text-anchor="end" font-size="13.5" font-weight="600" fill="#1e293b">ARC-Challenge</text>
+<text x="211" y="298" text-anchor="end" font-size="11.5" fill="#64748b">(n=200, OOD science)</text>
+<rect x="225" y="265" width="608.4" height="22" rx="3" fill="#1d56d8"/>
+<text x="841.4" y="280.5" font-size="13" font-weight="700" fill="#0f172a">84.50%</text>
+<rect x="901.4" y="267" width="68" height="18" rx="4" fill="#dcfce7"/>
+<text x="935.4" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+0.50 pp</text>
+<rect x="225" y="290" width="604.8" height="20" rx="3" fill="#94a3b8"/>
+<text x="837.8" y="304.5" font-size="12" fill="#64748b">84.00%</text>
+<text x="211" y="353" text-anchor="end" font-size="13.5" font-weight="600" fill="#1e293b">MATH-500</text>
+<text x="211" y="370" text-anchor="end" font-size="11.5" fill="#64748b">(n=150, competition)</text>
+<rect x="225" y="337" width="427.2" height="22" rx="3" fill="#1d56d8"/>
+<text x="660.2" y="352.5" font-size="13" font-weight="700" fill="#0f172a">59.33%</text>
+<rect x="720.2" y="339" width="88" height="18" rx="4" fill="#f1f5f9"/>
+<text x="764.2" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">0.00 pp (tie)</text>
+<rect x="225" y="362" width="427.2" height="20" rx="3" fill="#94a3b8"/>
+<text x="660.2" y="376.5" font-size="12" fill="#64748b">59.33%</text>
+<rect x="18" y="396" width="1064" height="68" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+<text x="211" y="425" text-anchor="end" font-size="13.5" font-weight="700" fill="#047857">4-SUITE MACRO AVG</text>
+<text x="211" y="442" text-anchor="end" font-size="11.5" fill="#065f46">(714 Problems Total)</text>
+<rect x="225" y="409" width="567.4" height="22" rx="3" fill="#059669"/>
+<text x="800.4" y="424.5" font-size="13" font-weight="700" fill="#0f172a">78.80%</text>
+<rect x="860.4" y="411" width="68" height="18" rx="4" fill="#dcfce7"/>
+<text x="894.4" y="424" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+1.15 pp</text>
+<rect x="225" y="434" width="559.1" height="20" rx="3" fill="#94a3b8"/>
+<text x="792.1" y="448.5" font-size="12" fill="#64748b">77.65%</text>
+<text x="550.0" y="546" text-anchor="middle" font-size="11" fill="#64748b">Eval: Qwen/Qwen3-4B (Greedy · enable_thinking=False · NVIDIA A100-80GB) · Decode Speed: 24.25 vs 22.91 tok/s (~0% overhead) · Adapter: Liyew/AttnRes-Qwen3-4B (5.12 MB, 0 LoRA, 100% frozen base)</text>
+</svg>
